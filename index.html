@@ -214,6 +214,9 @@ button{touch-action:manipulation}
   .page{padding-bottom:110px}
   .tabs button{min-height:48px}
 }
+.floatback{position:fixed;z-index:7;left:calc(50% + var(--sw)/2);transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:none;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px rgba(46,111,216,.35)}
+.floatback:hover{filter:brightness(1.06)}
+@media (max-width:359px){.floatback{padding:0 14px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -748,6 +751,8 @@ function viewSource(){
     box.appendChild(h('div',{class:'srcline'+(hit?' hit':''),id:'sl-'+L.page+'-'+L.line},[h('span',{class:'ln',text:String(L.line)}),h('span',{class:'lt',text:L.text}),hit?h('span',{class:'sr',text:' (referenced line)'}):null]));
   });
   d.appendChild(box);
+  var from=state.srcFrom||'card',tl=TABS.filter(function(t){return t[0]===from})[0];
+  d.appendChild(h('button',{class:'floatback',type:'button','aria-label':'Back to '+(from==='card'?'Coverage Card':tl?tl[1]:'my card'),onclick:function(){go(from,true)}},[h('span',{'aria-hidden':'true',text:'←'}),h('span',{text:'Back to '+(from==='card'?'Coverage Card':tl?tl[1]:'my card')})]));
   d.appendChild(h('button',{class:'btn ghost',type:'button',text:'Back',onclick:function(){go(state.srcFrom||'card',true)}}));
   d.appendChild(h('p',{class:'small muted',style:'text-align:center',text:'Only this redacted text is kept, on your device. Your original file isn’t stored.'}));
   return d;
